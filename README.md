@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/c2dea2d9-8a25-4b5f-902a-5aeca3aafce2
 
 ## 🖱 Convert from Finder
 
-Right-click files in Finder and choose **Convert with Convierto** → a format. The converted copies are saved next to the originals (`photo.heic` → `photo.jpg`, or `photo 2.jpg` if that name is taken). Nothing is overwritten, and Convierto doesn't open a window or appear in the Dock: a small helper does the work, shows a menu bar indicator while converting, selects the new files in Finder, and quits.
+Right-click files in Finder and choose **Convert format** → a format. The converted copies are saved next to the originals (`photo.heic` → `photo.jpg`, or `photo 2.jpg` if that name is taken). Nothing is overwritten, and Convierto doesn't open a window or appear in the Dock: a small helper does the work, shows a menu bar indicator while converting, selects the new files in Finder, and quits.
 
 To turn it on, open Convierto once, then choose **Convierto → Enable Finder Menu…** (it opens the Finder extensions list in System Settings; switch Convierto on).
 

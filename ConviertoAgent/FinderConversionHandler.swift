@@ -2,7 +2,7 @@ import AppKit
 import UniformTypeIdentifiers
 import os.log
 
-/// Runs conversions requested from Finder's "Convert with Convierto" menu.
+/// Runs conversions requested from Finder's "Convert format" menu.
 ///
 /// The Finder extension opens a `convierto://convert` URL with this helper. Each
 /// file is converted with the app's normal `FileProcessor` and saved next to the

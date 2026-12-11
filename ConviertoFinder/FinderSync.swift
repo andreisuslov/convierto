@@ -1,7 +1,7 @@
 import Cocoa
 import FinderSync
 
-/// Adds "Convert with Convierto" to Finder's right-click menu.
+/// Adds "Convert format" to Finder's right-click menu.
 ///
 /// The extension only builds the menu. Choosing a format sends the selected files
 /// to ConviertoAgent, the background helper inside Convierto.app, which converts
@@ -22,7 +22,7 @@ final class FinderSync: FIFinderSync {
         let available = FinderConversion.targets(forFiles: files)
         guard !available.isEmpty else { return nil }
 
-        let formats = NSMenu(title: "Convert with Convierto")
+        let formats = NSMenu(title: "Convert format")
         for target in available {
             guard let index = FinderConversion.targets.firstIndex(of: target) else { continue }
             // Finder copies these items and keeps only the title, action, tag and image,
@@ -32,7 +32,7 @@ final class FinderSync: FIFinderSync {
             formats.addItem(item)
         }
 
-        let root = NSMenuItem(title: "Convert with Convierto", action: nil, keyEquivalent: "")
+        let root = NSMenuItem(title: "Convert format", action: nil, keyEquivalent: "")
         root.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: nil)
         root.submenu = formats
 
