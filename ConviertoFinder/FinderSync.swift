@@ -7,8 +7,11 @@ import FinderSync
 /// to ConviertoAgent, the background helper inside Convierto.app, which converts
 /// them and saves the results next to the originals.
 final class FinderSync: FIFinderSync {
+    private let log = ConviertoLog(category: "FinderMenu")
+
     override init() {
         super.init()
+        log.info("Finder extension started")
         // Finder only asks for menus inside monitored folders, so monitor everything.
         FIFinderSyncController.default().directoryURLs = [URL(fileURLWithPath: "/")]
     }
@@ -42,23 +45,30 @@ final class FinderSync: FIFinderSync {
     }
 
     @objc func convert(_ sender: NSMenuItem) {
-        guard FinderConversion.targets.indices.contains(sender.tag),
-              let files = FIFinderSyncController.default().selectedItemURLs(),
-              !files.isEmpty,
-              let url = FinderConversion.Request(
-                  target: FinderConversion.targets[sender.tag].type,
-                  files: files
-              ).url
-        else { return }
+        guard FinderConversion.targets.indices.contains(sender.tag) else {
+            log.error("Menu item has unknown format tag \(sender.tag)")
+            return
+        }
+        let target = FinderConversion.targets[sender.tag]
+        guard let files = FIFinderSyncController.default().selectedItemURLs(), !files.isEmpty else {
+            log.error("\(target.title) chosen, but Finder reported no selected files")
+            return
+        }
+        guard let url = FinderConversion.Request(target: target.type, files: files).url else {
+            log.error("Couldn't build a request URL for \(files.count) file(s)")
+            return
+        }
+        log.info("\(target.title) chosen for \(files.count) file(s): \(files.map(\.path).joined(separator: ", "))")
 
         // Convert in the background helper so Convierto doesn't open a window or
         // appear in the Dock.
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.activates = false
         configuration.addsToRecentItems = false
+        let log = self.log
         NSWorkspace.shared.open([url], withApplicationAt: Self.agentURL, configuration: configuration) { _, error in
             if let error {
-                NSLog("Convierto: couldn't start the conversion helper: %@", error.localizedDescription)
+                log.error("Couldn't hand the request to \(Self.agentURL.path): \(error)")
             }
         }
     }

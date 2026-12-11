@@ -43,6 +43,11 @@ struct ConviertoApp: App {
                     FIFinderSyncController.showExtensionManagementInterface()
                 }
 
+                Button("Show Logs") {
+                    ConviertoLog(category: "App").info("Log opened from the menu")
+                    NSWorkspace.shared.activateFileViewerSelecting([LogFile.fileURL])
+                }
+
                 if updater.updateAvailable {
                     Button("Download Update") {
                         if let url = updater.downloadURL {

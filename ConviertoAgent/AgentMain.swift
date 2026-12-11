@@ -22,7 +22,10 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
     private let idleTimeout: TimeInterval = 20
     private var idleTimer: Timer?
 
+    private let log = ConviertoLog(category: "Helper")
+
     func applicationWillFinishLaunching(_ notification: Notification) {
+        log.info("Helper launched")
         let handler = FinderConversionHandler.shared
         handler.register()
         handler.onIdle = { [weak self] in self?.scheduleQuit() }
@@ -44,6 +47,7 @@ final class AgentDelegate: NSObject, NSApplicationDelegate {
                 if FinderConversionHandler.shared.isBusy {
                     return  // a new request arrived; onIdle reschedules when it finishes
                 }
+                self.log.info("Idle, quitting")
                 NSApp.terminate(nil)
             }
         }

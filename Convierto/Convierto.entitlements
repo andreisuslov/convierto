@@ -8,6 +8,11 @@
 	<true/>
 	<key>com.apple.security.files.user-selected.read-write</key>
 	<true/>
+	<!-- Write ~/Library/Logs/Convierto/Convierto.log. -->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-write</key>
+	<array>
+		<string>/Library/Logs/Convierto/</string>
+	</array>
 	<key>com.apple.security.network.client</key>
 	<true/>
 </dict>

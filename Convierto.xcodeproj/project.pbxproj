@@ -256,6 +256,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C82F04502CCB3DD20012C07B /* Convierto */,
+				F1D5C0DE0000000000000006 /* Shared */,
 			);
 			name = Convierto;
 			packageProductDependencies = (

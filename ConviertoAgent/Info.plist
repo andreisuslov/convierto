@@ -4,6 +4,19 @@
 <dict>
     <key>LSUIElement</key>
     <true/>
+    <!-- macOS only delivers a URL from a sandboxed caller (the Finder extension)
+         to an app that declares the URL's scheme. -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>Convierto Finder conversion</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>convierto</string>
+            </array>
+        </dict>
+    </array>
     <key>NSDesktopFolderUsageDescription</key>
     <string>Convierto saves converted files next to the originals you choose in Finder.</string>
     <key>NSDocumentsFolderUsageDescription</key>

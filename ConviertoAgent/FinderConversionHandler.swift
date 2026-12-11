@@ -1,6 +1,5 @@
 import AppKit
 import UniformTypeIdentifiers
-import os.log
 
 /// Runs conversions requested from Finder's "Convert format" menu.
 ///
@@ -15,10 +14,7 @@ final class FinderConversionHandler: NSObject {
     /// Called when there's nothing left to convert.
     var onIdle: (() -> Void)?
 
-    private let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "ConviertoAgent",
-        category: "FinderConversion"
-    )
+    private let log = ConviertoLog(category: "Helper")
     private var pending: [FinderConversion.Request] = []
     private var isRunning = false
     private var statusItem: NSStatusItem?
@@ -40,9 +36,11 @@ final class FinderConversionHandler: NSObject {
               let url = URL(string: string),
               let request = FinderConversion.Request(url: url)
         else {
-            logger.error("Ignoring unrecognized URL request")
+            let received = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue ?? "(none)"
+            log.error("Ignoring unrecognized request: \(received)")
             return
         }
+        log.info("Received request: \(request.files.count) file(s) to \(request.target.identifier)")
         enqueue(request)
     }
 
@@ -67,13 +65,16 @@ final class FinderConversionHandler: NSObject {
         for (index, file) in request.files.enumerated() {
             // A mixed selection (say PNG + JPG → JPEG) can include files already in the target format.
             if FinderConversion.type(ofFile: file)?.conforms(to: request.target) == true {
+                log.info("Skipping \(file.lastPathComponent): already \(request.target.identifier)")
                 continue
             }
             showProgress(file: file, index: index, total: request.files.count)
             do {
-                created.append(try await convert(file, to: request.target))
+                let output = try await convert(file, to: request.target)
+                log.info("Saved \(output.path)")
+                created.append(output)
             } catch {
-                logger.error("Conversion failed for \(file.lastPathComponent, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                log.error("Couldn't convert \(file.path): \(error.localizedDescription) [\(error)]")
                 failures.append((file, error.localizedDescription))
             }
         }
