@@ -81,6 +81,21 @@ class FileProcessor: ObservableObject {
     }
     
     func processFile(_ url: URL, outputFormat: UTType) async throws -> ProcessingResult {
+        let log = ConviertoLog(category: "Conversion")
+        let inputType = (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType)?.identifier ?? "unknown type"
+        log.info("Converting \(url.path) (\(inputType)) to \(outputFormat.identifier)")
+        let started = Date()
+        do {
+            let result = try await processFileUnlogged(url, outputFormat: outputFormat)
+            log.info(String(format: "Converted \(url.lastPathComponent) in %.1fs", Date().timeIntervalSince(started)))
+            return result
+        } catch {
+            log.error("Failed converting \(url.path) to \(outputFormat.identifier): \(error.localizedDescription) [\(error)]")
+            throw error
+        }
+    }
+
+    private func processFileUnlogged(_ url: URL, outputFormat: UTType) async throws -> ProcessingResult {
         isActivelyProcessing = true
         defer { isActivelyProcessing = false }
         

@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import FinderSync
 
 @main
 struct ConviertoApp: App {
@@ -37,7 +38,16 @@ struct ConviertoApp: App {
                     updater.checkForUpdates()
                 }
                 .keyboardShortcut("U", modifiers: [.command])
-                
+
+                Button("Enable Finder Menu…") {
+                    FIFinderSyncController.showExtensionManagementInterface()
+                }
+
+                Button("Show Logs") {
+                    ConviertoLog(category: "App").info("Log opened from the menu")
+                    NSWorkspace.shared.activateFileViewerSelecting([LogFile.fileURL])
+                }
+
                 if updater.updateAvailable {
                     Button("Download Update") {
                         if let url = updater.downloadURL {
