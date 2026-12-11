@@ -6,11 +6,100 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F1D5C0DE0000000000000011 /* ConviertoAgent.app in Embed Helpers */ = {isa = PBXBuildFile; fileRef = F1D5C0DE0000000000000010 /* ConviertoAgent.app */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F1D5C0DE0000000000000002 /* ConviertoFinder.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F1D5C0DE0000000000000001 /* ConviertoFinder.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F1D5C0DE000000000000001E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C82F04462CCB3DD20012C07B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1D5C0DE0000000000000016;
+			remoteInfo = ConviertoAgent;
+		};
+		F1D5C0DE000000000000000F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C82F04462CCB3DD20012C07B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1D5C0DE0000000000000007;
+			remoteInfo = ConviertoFinder;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F1D5C0DE0000000000000012 /* Embed Helpers */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				F1D5C0DE0000000000000011 /* ConviertoAgent.app in Embed Helpers */,
+			);
+			name = "Embed Helpers";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1D5C0DE0000000000000003 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1D5C0DE0000000000000002 /* ConviertoFinder.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		F1D5C0DE0000000000000010 /* ConviertoAgent.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ConviertoAgent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1D5C0DE0000000000000001 /* ConviertoFinder.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ConviertoFinder.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C82F044E2CCB3DD20012C07B /* Convierto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Convierto.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F1D5C0DE0000000000000013 /* Exceptions for "Convierto" folder in "ConviertoAgent" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"App/AppDelegate.swift",
+				"App/ConviertoApp.swift",
+				Convierto.entitlements,
+				Info.plist,
+				"Resources/FileDropDelegate.swift",
+				"Resources/UpdateChecker.swift",
+				"UI Components/ButtonGroup.swift",
+				"UI Components/GlassButtonStyle.swift",
+				"UI Components/TitleBarAccessory.swift",
+				"UI Components/VisualEffectBlur.swift",
+				"UI Components/WindowAccessor.swift",
+				"Views/Components/CommandPalette.swift",
+				"Views/Components/FormatButton.swift",
+				"Views/ContentView.swift",
+				"Views/DropZoneView.swift",
+				"Views/FormatSelectorMenu.swift",
+				"Views/MenuBarView.swift",
+				"Views/MultiFileProcessingView.swift",
+				"Views/ProcessingView.swift",
+				"Views/ResultView.swift",
+			);
+			target = F1D5C0DE0000000000000016 /* ConviertoAgent */;
+		};
+		F1D5C0DE0000000000000014 /* Exceptions for "ConviertoAgent" folder in "ConviertoAgent" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F1D5C0DE0000000000000016 /* ConviertoAgent */;
+		};
+		F1D5C0DE0000000000000005 /* Exceptions for "ConviertoFinder" folder in "ConviertoFinder" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F1D5C0DE0000000000000007 /* ConviertoFinder */;
+		};
 		C8A16E302CE0FC6D00F427B2 /* Exceptions for "Convierto" folder in "Convierto" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -21,10 +110,32 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		F1D5C0DE0000000000000015 /* ConviertoAgent */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F1D5C0DE0000000000000014 /* Exceptions for "ConviertoAgent" folder in "ConviertoAgent" target */,
+			);
+			path = ConviertoAgent;
+			sourceTree = "<group>";
+		};
+		F1D5C0DE0000000000000004 /* ConviertoFinder */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F1D5C0DE0000000000000005 /* Exceptions for "ConviertoFinder" folder in "ConviertoFinder" target */,
+			);
+			path = ConviertoFinder;
+			sourceTree = "<group>";
+		};
+		F1D5C0DE0000000000000006 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		C82F04502CCB3DD20012C07B /* Convierto */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				C8A16E302CE0FC6D00F427B2 /* Exceptions for "Convierto" folder in "Convierto" target */,
+				F1D5C0DE0000000000000013 /* Exceptions for "Convierto" folder in "ConviertoAgent" target */,
 			);
 			path = Convierto;
 			sourceTree = "<group>";
@@ -32,6 +143,20 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		F1D5C0DE0000000000000018 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1D5C0DE0000000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C82F044B2CCB3DD20012C07B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -46,6 +171,9 @@
 			isa = PBXGroup;
 			children = (
 				C82F04502CCB3DD20012C07B /* Convierto */,
+				F1D5C0DE0000000000000004 /* ConviertoFinder */,
+				F1D5C0DE0000000000000015 /* ConviertoAgent */,
+				F1D5C0DE0000000000000006 /* Shared */,
 				C82F044F2CCB3DD20012C07B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +182,8 @@
 			isa = PBXGroup;
 			children = (
 				C82F044E2CCB3DD20012C07B /* Convierto.app */,
+				F1D5C0DE0000000000000001 /* ConviertoFinder.appex */,
+				F1D5C0DE0000000000000010 /* ConviertoAgent.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,6 +191,53 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		F1D5C0DE0000000000000016 /* ConviertoAgent */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1D5C0DE000000000000001A /* Build configuration list for PBXNativeTarget "ConviertoAgent" */;
+			buildPhases = (
+				F1D5C0DE0000000000000017 /* Sources */,
+				F1D5C0DE0000000000000018 /* Frameworks */,
+				F1D5C0DE0000000000000019 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C82F04502CCB3DD20012C07B /* Convierto */,
+				F1D5C0DE0000000000000015 /* ConviertoAgent */,
+				F1D5C0DE0000000000000006 /* Shared */,
+			);
+			name = ConviertoAgent;
+			packageProductDependencies = (
+			);
+			productName = ConviertoAgent;
+			productReference = F1D5C0DE0000000000000010 /* ConviertoAgent.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F1D5C0DE0000000000000007 /* ConviertoFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1D5C0DE000000000000000B /* Build configuration list for PBXNativeTarget "ConviertoFinder" */;
+			buildPhases = (
+				F1D5C0DE0000000000000008 /* Sources */,
+				F1D5C0DE0000000000000009 /* Frameworks */,
+				F1D5C0DE000000000000000A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F1D5C0DE0000000000000004 /* ConviertoFinder */,
+				F1D5C0DE0000000000000006 /* Shared */,
+			);
+			name = ConviertoFinder;
+			packageProductDependencies = (
+			);
+			productName = ConviertoFinder;
+			productReference = F1D5C0DE0000000000000001 /* ConviertoFinder.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		C82F044D2CCB3DD20012C07B /* Convierto */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C82F045D2CCB3DD40012C07B /* Build configuration list for PBXNativeTarget "Convierto" */;
@@ -68,10 +245,14 @@
 				C82F044A2CCB3DD20012C07B /* Sources */,
 				C82F044B2CCB3DD20012C07B /* Frameworks */,
 				C82F044C2CCB3DD20012C07B /* Resources */,
+				F1D5C0DE0000000000000003 /* Embed Foundation Extensions */,
+				F1D5C0DE0000000000000012 /* Embed Helpers */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F1D5C0DE000000000000000E /* PBXTargetDependency */,
+				F1D5C0DE000000000000001D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C82F04502CCB3DD20012C07B /* Convierto */,
@@ -96,6 +277,12 @@
 					C82F044D2CCB3DD20012C07B = {
 						CreatedOnToolsVersion = 16.0;
 					};
+					F1D5C0DE0000000000000007 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					F1D5C0DE0000000000000016 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 				};
 			};
 			buildConfigurationList = C82F04492CCB3DD20012C07B /* Build configuration list for PBXProject "Convierto" */;
@@ -113,11 +300,27 @@
 			projectRoot = "";
 			targets = (
 				C82F044D2CCB3DD20012C07B /* Convierto */,
+				F1D5C0DE0000000000000007 /* ConviertoFinder */,
+				F1D5C0DE0000000000000016 /* ConviertoAgent */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		F1D5C0DE0000000000000019 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1D5C0DE000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C82F044C2CCB3DD20012C07B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -128,6 +331,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		F1D5C0DE0000000000000017 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1D5C0DE0000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C82F044A2CCB3DD20012C07B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,7 +354,140 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		F1D5C0DE000000000000001D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1D5C0DE0000000000000016 /* ConviertoAgent */;
+			targetProxy = F1D5C0DE000000000000001E /* PBXContainerItemProxy */;
+		};
+		F1D5C0DE000000000000000E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1D5C0DE0000000000000007 /* ConviertoFinder */;
+			targetProxy = F1D5C0DE000000000000000F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		F1D5C0DE000000000000001B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ConviertoAgent/ConviertoAgent.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 48;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = YYMLDY74QZ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ConviertoAgent/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Convierto;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = Minimal.Convierto.Agent;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F1D5C0DE000000000000001C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ConviertoAgent/ConviertoAgent.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 48;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = YYMLDY74QZ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ConviertoAgent/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Convierto;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = Minimal.Convierto.Agent;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F1D5C0DE000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ConviertoFinder/ConviertoFinder.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 48;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = YYMLDY74QZ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ConviertoFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Convierto Finder Menu";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = Minimal.Convierto.FinderSync;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F1D5C0DE000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ConviertoFinder/ConviertoFinder.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 48;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = YYMLDY74QZ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ConviertoFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Convierto Finder Menu";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = Minimal.Convierto.FinderSync;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		C82F045B2CCB3DD40012C07B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -325,6 +675,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		F1D5C0DE000000000000001A /* Build configuration list for PBXNativeTarget "ConviertoAgent" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1D5C0DE000000000000001B /* Debug */,
+				F1D5C0DE000000000000001C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1D5C0DE000000000000000B /* Build configuration list for PBXNativeTarget "ConviertoFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1D5C0DE000000000000000C /* Debug */,
+				F1D5C0DE000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C82F04492CCB3DD20012C07B /* Build configuration list for PBXProject "Convierto" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

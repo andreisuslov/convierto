@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Convierto saves converted files next to the originals you choose in Finder.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Convierto saves converted files next to the originals you choose in Finder.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Convierto saves converted files next to the originals you choose in Finder.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Convierto saves converted files next to the originals you choose in Finder.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Convierto saves converted files next to the originals you choose in Finder.</string>
+</dict>
+</plist>
